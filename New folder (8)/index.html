@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Election System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Doorashada 2025</h1>
+    </header>
+
+    <main>
+        <section class="candidates">
+            <h2>Musharaxiinta</h2>
+            <ul>
+                <li>
+                    <span>jaamac maxamed liban</span>
+                    <button>Codee</button>
+                </li>
+                <li>
+                    <span>Candidate B</span>
+                    <button>Codee</button>
+                </li>
+                <li>
+                    <span>Candidate C</span>
+                    <button>Codee</button>
+                </li>
+            </ul>
+        </section>
+
+        <section class="results">
+            <h2>Natiijooyinka</h2>
+            <p>Candidate A: <span id="votesA">0</span> votes</p>
+            <p>Candidate B: <span id="votesB">0</span> votes</p>
+            <p>Candidate C: <span id="votesC">0</span> votes</p>
+        </section>
+    </main>
+ 
+    <footer>
+        <p>&copy; 2025 Election System</p>
+    </footer>
+
+    <script>
+        // Simple voting simulation
+        let votes = {A: 0, B: 0, C: 0};
+
+        document.querySelectorAll(".candidates button").forEach((btn, index) => {
+            btn.addEventListener("click", () => {
+                if(index === 0) votes.A++;
+                if(index === 1) votes.B++;
+                if(index === 2) votes.C++;
+
+                document.getElementById("votesA").innerText = votes.A;
+                document.getElementById("votesB").innerText = votes.B;
+                document.getElementById("votesC").innerText = votes.C;
+            });
+        });
+    </script>
+</body>
+</html>
